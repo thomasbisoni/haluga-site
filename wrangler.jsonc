@@ -1,0 +1,8 @@
+{
+  // Site estático da HALUGA: o Worker só serve os arquivos da pasta public/
+  "name": "haluga-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
