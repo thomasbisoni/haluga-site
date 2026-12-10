@@ -101,3 +101,14 @@ table.dados td.v{text-align:right;font-weight:700;white-space:nowrap}
 .fab svg{width:28px;height:28px}
 @media(max-width:520px){.fab span{display:none}.fab{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* menu Unidades */
+.dd{position:relative}
+.dd summary{display:inline-flex;align-items:center;list-style:none;cursor:pointer;font-weight:600;font-size:15px;padding:10px 11px;border-radius:6px;white-space:nowrap}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:9px;flex:none}
+.dd[open] summary,.dd summary:hover{background:#f4f4f1}
+.dd .menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e3e3de;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px;min-width:280px;display:grid;gap:2px;z-index:40}
+.dd .menu a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:700;color:#0b0b0b}
+.dd .menu a small{display:block;font-weight:400;font-size:13px;color:#55554f}
+.dd .menu a:hover{background:#f4f4f1}

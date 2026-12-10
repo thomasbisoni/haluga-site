@@ -7,7 +7,7 @@ Uso:  python3 tools/gerar.py            -> grava em public/ (só páginas pronta
 import html, json, os, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(__file__))
-from dados import EMPRESA as E, CATEGORIAS, ITENS, pronto
+from dados import EMPRESA as E, CATEGORIAS, ITENS, UNIDADES, pronto
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(RAIZ, "public")
@@ -27,6 +27,31 @@ def img_src(i):
     if i.get("foto"): return "/" + i["foto"].lstrip("/")
     if i.get("img"): return "/img/" + i["img"]
     return ""
+
+
+def menu_unidades():
+    itens = "".join(f'<a href="{u["url"]}">HALUGA {esc(u["cidade"])}<small>{esc(u["bairro"])}</small></a>' for u in UNIDADES)
+    return f'<details class="dd"><summary>Unidades</summary><div class="menu">{itens}<a href="/unidades/"><small>Ver todas as unidades</small></a></div></details>'
+
+
+def gerar_unidades():
+    caminho = "/unidades/"
+    cards = "".join(f'''<article class="card"><div class="bd">
+<h3><a href="{u["url"]}">HALUGA {esc(u["cidade"])}</a></h3>
+<p><b>{esc(u["bairro"])}</b><br>{esc(ENDERECO)}</p><p>{esc(E["horario"])}</p>
+<div class="row"><a class="y" href="{u["url"]}">Ver unidade</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination={MAPA_Q}" target="_blank" rel="noopener">Como chegar</a></div>
+</div></article>''' for u in UNIDADES)
+    corpo = f'''<section class="hero"><div class="wrap">
+<div class="crumbs"><a href="/">Início</a> / Unidades</div>
+<h1>Unidades <span>HALUGA</span></h1>
+<p>Encontre a unidade mais perto da sua obra. Cada unidade atende a própria cidade e a região, com entrega e retirada na obra.</p>
+</div></section>
+<div class="zebra" aria-hidden="true"></div>
+<section class="band"><div class="wrap"><h2>Nossas unidades</h2><div class="grid">{cards}</div></div></section>
+{cta(caminho, "Peça seu orçamento", "Olá! Vim pelo site da HALUGA e gostaria de um orçamento.")}'''
+    title = "Unidades HALUGA | Locação de Equipamentos"
+    meta = "Unidades HALUGA Locação de Equipamentos: endereço, horário e contato de cada loja. Campinas – Jardim Novo Campos Elíseos, com entrega na obra."
+    return pagina(caminho, title, meta, corpo, [ld_local()], atual=caminho)
 
 
 def titulo(t):
@@ -58,8 +83,10 @@ def ld_local():
 def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"):
     url = E["site"] + caminho
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
-    nav = [("/equipamentos/", "Equipamentos")] + [(f'/equipamentos/{c["slug"]}', c["nome"]) for c in CATEGORIAS] + [("/campinas/", "Loja em Campinas")]
+    nav = [("/equipamentos/", "Equipamentos")] + [(f'/equipamentos/{c["slug"]}', c["nome"]) for c in CATEGORIAS]
     navh = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == atual else ""}>{t}</a>' for h, t in nav)
+    sub = navh + f'<a href="/unidades/"{" aria-current=\"page\"" if atual in ("/unidades/",) + tuple(u["url"] for u in UNIDADES) else ""}>Unidades</a>'
+    navh += menu_unidades()
     cats_foot = "".join(f'<li><a href="/equipamentos/{c["slug"]}">{c["nome"]}</a></li>' for c in CATEGORIAS)
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
@@ -89,13 +116,13 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
   <nav aria-label="Principal">{navh}</nav>
   <a class="btn y" href="{wa("Olá! Vim pelo site da HALUGA e gostaria de um orçamento.")}" target="_blank" rel="noopener"{ev("clique_whatsapp", caminho)}>{WA_SVG}<span>Orçamento</span></a>
 </div></header>
-<nav class="sub" aria-label="Categorias"><div class="wrap">{navh}</div></nav>
+<nav class="sub" aria-label="Categorias"><div class="wrap">{sub}</div></nav>
 <main>
 {corpo}
 </main>
 <footer class="foot"><div class="wrap">
   <div><a href="/"><img src="/assets/haluga-logo.svg" width="148" height="46" alt="HALUGA Locação de Equipamentos"></a></div>
-  <div><b>Loja</b><p>{esc(E["rua"])}<br>{esc(E["bairro"])}<br>{E["cidade"]}/{E["uf"]} · CEP {E["cep"]}</p><p><a href="/campinas/">Como chegar</a></p></div>
+  <div><b>Unidades</b><p><a href="/campinas/">Campinas – Jardim Novo Campos Elíseos</a><br>{esc(E["rua"])} · CEP {E["cep"]}</p><p><a href="/unidades/">Ver todas as unidades</a></p></div>
   <div><b>Atendimento</b><p>{esc(E["horario"])}</p><p>WhatsApp <a href="{wa("Olá! Vim pelo site da HALUGA.")}"{ev("clique_whatsapp", caminho)}>{E["whatsapp_txt"]}</a><br><a href="tel:+{E["whatsapp"]}"{ev("clique_telefone", caminho)}>Ligar</a> · <a href="mailto:{E["email"]}">{E["email"]}</a></p></div>
   <div><b>Equipamentos</b><ul>{cats_foot}<li><a href="/equipamentos/">Ver todos</a></li></ul></div>
   <p class="legal">© 2026 {E["razao"]} · CNPJ {E["cnpj"]} · haluga.com.br · <a href="https://instagram.com/{E["instagram"]}" target="_blank" rel="noopener">@{E["instagram"]}</a></p>
@@ -187,9 +214,9 @@ def gerar_campinas():
     cidades = "".join(f"<li>{c}</li>" for c in E["cidades_entrega"])
     cats = " · ".join(f'<a href="/equipamentos/{c["slug"]}">{c["nome"]}</a>' for c in CATEGORIAS)
     corpo = f'''<section class="hero"><div class="wrap">
-<div class="crumbs"><a href="/">Início</a> / Loja em Campinas</div>
+<div class="crumbs"><a href="/">Início</a> / <a href="/unidades/">Unidades</a> / Campinas – Jardim Novo Campos Elíseos</div>
 <h1>HALUGA <span>Campinas</span></h1>
-<p>Loja de locação de equipamentos no Jardim Novo Campos Elíseos, com entrega e retirada na obra em Campinas e cidades vizinhas.</p>
+<p><b>Unidade Jardim Novo Campos Elíseos.</b> Locação de equipamentos com entrega e retirada na obra em Campinas e cidades vizinhas.</p>
 <div class="acts"><a class="btn y" href="https://www.google.com/maps/dir/?api=1&amp;destination={MAPA_Q}" target="_blank" rel="noopener">Como chegar</a>
 <a class="btn o" href="{wa("Olá! Vim pelo site da HALUGA e gostaria de um orçamento.")}" target="_blank" rel="noopener"{ev("clique_whatsapp", caminho)}>{WA_SVG}WhatsApp</a></div>
 </div></section>
@@ -211,7 +238,7 @@ def gerar_campinas():
 <p style="margin-top:26px">Equipamentos: {cats}</p>
 </div></section>
 {cta(caminho, "Peça seu orçamento", "Olá! Vim pelo site da HALUGA e gostaria de um orçamento.")}'''
-    title = "HALUGA Campinas | Endereço, Horário e Entrega"
+    title = "HALUGA Campinas – Jd. Novo Campos Elíseos | Unidade"
     meta = "Loja HALUGA em Campinas: Rua Piracicaba, 50, Jd. Novo Campos Elíseos. Locação de equipamentos com entrega em Campinas, Hortolândia, Sumaré e região."
     return pagina(caminho, title, meta, corpo, [ld_local()], atual=caminho)
 
@@ -288,6 +315,7 @@ def main():
     for c in CATEGORIAS:
         gravar(PUB, f'equipamentos/{c["slug"]}.html', gerar_categoria(c, publicados))
     gravar(PUB, "campinas/index.html", gerar_campinas())
+    gravar(PUB, "unidades/index.html", gerar_unidades())
     for i in ATIVOS:
         alvo = os.path.join(PUB, "equipamentos", i["slug"] + ".html")
         if i["slug"] in publicados:
@@ -295,7 +323,7 @@ def main():
         else:
             if os.path.exists(alvo): os.remove(alvo)
             if previa: gravar(PREVIA, f'equipamentos/{i["slug"]}.html', gerar_item(i, True))
-    urls = ["/", "/equipamentos/", "/campinas/"] + [f'/equipamentos/{c["slug"]}' for c in CATEGORIAS] + [f"/equipamentos/{s}" for s in sorted(publicados)]
+    urls = ["/", "/equipamentos/", "/unidades/", "/campinas/"] + [f'/equipamentos/{c["slug"]}' for c in CATEGORIAS] + [f"/equipamentos/{s}" for s in sorted(publicados)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{E['site']}{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls)
     open(os.path.join(PUB, "sitemap.xml"), "w").write(sm + "</urlset>\n")

@@ -22,6 +22,12 @@ EMPRESA = {
     "site": "https://haluga.com.br",
 }
 
+# Unidades (modelo de rede/franquia). Cada unidade nova entra aqui e ganha página própria.
+UNIDADES = [
+    {"slug": "campinas", "url": "/campinas/", "cidade": "Campinas", "bairro": "Jardim Novo Campos Elíseos",
+     "nome": "Campinas – Jardim Novo Campos Elíseos"},
+]
+
 # Titles e metas das categorias: padrão do pacote do agente do Google.
 # Se o pacote trouxer textos diferentes, troque aqui e rode tools/gerar.py.
 CATEGORIAS = [

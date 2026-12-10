@@ -16,4 +16,10 @@
       else window.dataLayer.push(Object.assign({ event: el.dataset.evento }, p));
     } catch (err) {}
   }, true);
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.dd[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('details.dd[open]').forEach(function (d) { d.removeAttribute('open'); });
+  });
 })();
