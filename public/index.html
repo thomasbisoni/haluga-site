@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://haluga.com.br/">
 <meta property="og:image" content="https://haluga.com.br/og-image.png">
 <meta property="og:locale" content="pt_BR">
-<link rel="preload" as="image" href="/img/capa-andaime-por-do-sol.webp" imagesrcset="/img/capa-andaime-por-do-sol-900.webp 900w, /img/capa-andaime-por-do-sol.webp 2000w" imagesizes="100vw">
+<link rel="preload" as="image" href="/img/capa-andaime-por-do-sol.webp" imagesrcset="/img/capa-andaime-por-do-sol-900.webp 900w, /img/capa-andaime-por-do-sol.webp 2000w" imagesizes="(max-width:760px) 60vw, 100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json" id="ld"></script>
@@ -94,7 +94,7 @@ nav a:hover{background:#f4f4f1}/* menu Unidades */.dd{position:relative}.dd summ
 @media(max-width:760px){.hero{display:block;min-height:0;padding-top:0}.slides{position:relative;inset:auto;display:block;height:250px;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px)) 8px}.dots{top:200px;bottom:auto}.hero::before{bottom:auto;height:250px;background:linear-gradient(0deg,#0b0b0b 0%,rgba(11,11,11,0) 40%)}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses a:nth-child(3){border-left:0}.uses a:nth-child(n+3){border-top:1px solid rgba(0,0,0,.25)}}
 </style>
 <section class="hero band" id="inicio">
-  <div class="slides" aria-roledescription="carrossel" aria-label="Fotos de obra"><img src="/img/capa-andaime-por-do-sol.webp" srcset="/img/capa-andaime-por-do-sol-900.webp 900w, /img/capa-andaime-por-do-sol.webp 2000w" sizes="100vw" width="2000" height="1335" alt="Trabalhadores montando andaime ao pôr do sol" style="object-position:50% 55%" class=on fetchpriority=high><img src="/img/capa-betoneira.webp" srcset="/img/capa-betoneira-900.webp 900w, /img/capa-betoneira.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Operário colocando massa em betoneira amarela" style="object-position:55% 40%" loading=lazy><img src="/img/capa-reforma-andaime.webp" srcset="/img/capa-reforma-andaime-900.webp 900w, /img/capa-reforma-andaime.webp 2000w" sizes="100vw" width="2000" height="1290" alt="Profissional de capacete com andaime em obra de reforma" style="object-position:65% 40%" loading=lazy><img src="/img/capa-corte-alvenaria.webp" srcset="/img/capa-corte-alvenaria-900.webp 900w, /img/capa-corte-alvenaria.webp 2000w" sizes="100vw" width="2000" height="1041" alt="Profissional cortando parede de tijolos com serra" style="object-position:70% 40%" loading=lazy></div>
+  <div class="slides" aria-roledescription="carrossel" aria-label="Fotos de obra"><img src="/img/capa-andaime-por-do-sol.webp" srcset="/img/capa-andaime-por-do-sol-900.webp 900w, /img/capa-andaime-por-do-sol.webp 2000w" sizes="(max-width:760px) 60vw, 100vw" width="2000" height="1335" alt="Trabalhadores montando andaime ao pôr do sol" style="object-position:50% 55%" class=on fetchpriority=high><img data-src="/img/capa-betoneira.webp" data-srcset="/img/capa-betoneira-900.webp 900w, /img/capa-betoneira.webp 2000w" sizes="(max-width:760px) 60vw, 100vw" width="2000" height="1333" alt="Operário colocando massa em betoneira amarela" style="object-position:55% 40%"><img data-src="/img/capa-reforma-andaime.webp" data-srcset="/img/capa-reforma-andaime-900.webp 900w, /img/capa-reforma-andaime.webp 2000w" sizes="(max-width:760px) 60vw, 100vw" width="2000" height="1290" alt="Profissional de capacete com andaime em obra de reforma" style="object-position:65% 40%"><img data-src="/img/capa-corte-alvenaria.webp" data-srcset="/img/capa-corte-alvenaria-900.webp 900w, /img/capa-corte-alvenaria.webp 2000w" sizes="(max-width:760px) 60vw, 100vw" width="2000" height="1041" alt="Profissional cortando parede de tijolos com serra" style="object-position:70% 40%"></div>
   <div class="dots" aria-label="Escolher foto"><button type="button" aria-label="Foto 1 de 4" aria-current=true></button><button type="button" aria-label="Foto 2 de 4"></button><button type="button" aria-label="Foto 3 de 4"></button><button type="button" aria-label="Foto 4 de 4"></button></div>
   <div class="wrap"><div class="tx">
     <h1>Equipamento certo.<span>Obra em frente.</span></h1>
@@ -400,13 +400,15 @@ drawCats();draw();drawFab();
 </script>
 <script>
 {const sl=[...document.querySelectorAll('.slides img')],dt=[...document.querySelectorAll('.dots button')];let i=0,t=null;
-const show=n=>{i=(n+sl.length)%sl.length;sl.forEach((im,k)=>im.classList.toggle('on',k===i));dt.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'))};
+const show=n=>{i=(n+sl.length)%sl.length;carrega(i);carrega(i+1);sl.forEach((im,k)=>im.classList.toggle('on',k===i));dt.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'))};
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const play=()=>{clearInterval(t);if(!quieto&&sl.length>1)t=setInterval(()=>show(i+1),6000)};
 dt.forEach((d,k)=>d.addEventListener('click',()=>{show(k);play()}));
 const hero=document.getElementById('inicio');hero.addEventListener('mouseenter',()=>clearInterval(t));hero.addEventListener('mouseleave',play);
 document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(t):play());
-sl.slice(1).forEach(im=>{im.loading='eager'});play();}
+const carrega=n=>{const im=sl[(n+sl.length)%sl.length];if(im&&im.dataset.src){im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src;delete im.dataset.srcset}};
+dt.forEach((d,k)=>d.addEventListener('pointerenter',()=>carrega(k)));
+addEventListener('load',()=>setTimeout(()=>carrega(1),1500));play();}
 </script>
 <script src="/assets/eventos.js" defer></script>
 </body>
