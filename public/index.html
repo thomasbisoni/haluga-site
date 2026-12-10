@@ -326,27 +326,28 @@ const CATS=[
 ];
 /* ====== CATÁLOGO DE EXEMPLO: substituir pelo estoque real ====== */
 const P=[
-  {c:'andaimes',n:'Andaime tubular',d:'Painel 1,00 × 1,50 m com travessas, para fachada e reboco.',s:'Vendido por peça ou jogo'},
-  {c:'andaimes',n:'Piso metálico para andaime',d:'Plataforma de trabalho antiderrapante.',s:'1,00 m e 1,50 m'},
-  {c:'andaimes',n:'Rodízio para andaime',d:'Rodas com trava para movimentar a torre com segurança.',s:'Jogo com 4'},
-  {c:'andaimes',n:'Escora metálica',d:'Escoramento regulável para laje e forma.',s:'Altura regulável'},
-  {c:'betoneiras',n:'Betoneira 400 litros',d:'Para concreto e argamassa em obras médias e grandes.',s:'Motor elétrico · 220 V'},
-  {c:'betoneiras',n:'Betoneira 150 litros',d:'Compacta, ideal para reformas e pequenas obras.',s:'Motor elétrico · 127/220 V'},
-  {c:'ferramentas',n:'Martelo rompedor 10 kg',d:'Quebra de piso, parede e pequenas demolições.',s:'Elétrico · com ponteiro e talhadeira'},
-  {c:'ferramentas',n:'Martelo demolidor 30 kg',d:'Demolição pesada de concreto e asfalto.',s:'Elétrico · uso pesado'},
-  {c:'ferramentas',n:'Furadeira de impacto',d:'Furação em concreto, alvenaria, madeira e metal.',s:'Com jogo de brocas'},
-  {c:'ferramentas',n:'Serra mármore',d:'Corte de cerâmica, porcelanato, pedra e concreto.',s:'Disco diamantado'},
-  {c:'ferramentas',n:'Compactador de solo (sapo)',d:'Compactação de aterro, valas e contrapiso.',s:'Motor a gasolina'},
-  {c:'ferramentas',n:'Placa vibratória',d:'Compactação de areia, brita e pisos intertravados.',s:'Motor a gasolina'},
-  {c:'ferramentas',n:'Lavadora de alta pressão',d:'Limpeza de fachada, calçada e equipamentos.',s:'Elétrica'},
-  {c:'ferramentas',n:'Escada extensível',d:'Para trabalhos em altura em reformas e manutenção.',s:'Alumínio'},
-  {c:'jardinagem',n:'Roçadeira',d:'Corte de mato e grama em terrenos e lotes.',s:'Motor a gasolina · fio e lâmina'},
-  {c:'jardinagem',n:'Cortador de grama',d:'Para gramados de casas, condomínios e áreas abertas.',s:'Elétrico ou a gasolina'},
-  {c:'jardinagem',n:'Motosserra',d:'Poda e corte de galhos e troncos.',s:'Motor a gasolina'},
-  {c:'jardinagem',n:'Soprador de folhas',d:'Limpeza rápida de quintais, calçadas e pátios.',s:'Motor a gasolina'}
+  {c:'andaimes',n:'Andaime tubular',d:'Painel 1,00 × 1,50 m com travessas, para fachada e reboco.'},
+  {c:'andaimes',n:'Piso metálico para andaime',d:'Plataforma de trabalho antiderrapante.'},
+  {c:'andaimes',n:'Rodízio para andaime',d:'Rodas com trava para movimentar a torre com segurança.'},
+  {c:'andaimes',n:'Escora metálica',d:'Escoramento regulável para laje e forma.'},
+  {c:'betoneiras',n:'Betoneira 400 litros',d:'Para concreto e argamassa em obras médias e grandes.'},
+  {c:'betoneiras',n:'Betoneira 150 litros',d:'Compacta, ideal para reformas e pequenas obras.'},
+  {c:'ferramentas',n:'Martelete rompedor 10 kg',d:'Quebra de piso, parede e pequenas demolições.'},
+  {c:'ferramentas',n:'Martelo demolidor 30 kg',d:'Demolição pesada de concreto e asfalto.'},
+  {c:'ferramentas',n:'Furadeira de impacto',d:'Furação em concreto, alvenaria, madeira e metal.'},
+  {c:'ferramentas',n:'Serra mármore',d:'Corte de cerâmica, porcelanato, pedra e concreto.'},
+  {c:'ferramentas',n:'Compactador de solo (sapo)',d:'Compactação de aterro, valas e contrapiso.'},
+  {c:'ferramentas',n:'Placa vibratória',d:'Compactação de areia, brita e pisos intertravados.'},
+  {c:'ferramentas',n:'Lavadora de alta pressão',d:'Limpeza de fachada, calçada e equipamentos.'},
+  {c:'ferramentas',n:'Escada extensível',d:'Para trabalhos em altura em reformas e manutenção.'},
+  {c:'jardinagem',n:'Roçadeira',d:'Corte de mato e grama em terrenos e lotes.'},
+  {c:'jardinagem',n:'Cortador de grama',d:'Para gramados de casas, condomínios e áreas abertas.'},
+  {c:'jardinagem',n:'Motosserra',d:'Poda e corte de galhos e troncos.'},
+  {c:'jardinagem',n:'Soprador de folhas',d:'Limpeza rápida de quintais, calçadas e pátios.'}
 ];
 
-const IMG={"Andaime tubular": "/img/andaime-tubular.webp", "Piso metálico para andaime": "/img/piso-metalico-para-andaime.webp", "Rodízio para andaime": "/img/rodizio-para-andaime.webp", "Escora metálica": "/img/escora-metalica.webp", "Betoneira 400 litros": "/img/betoneira-400-litros.webp", "Betoneira 150 litros": "/img/betoneira-150-litros.webp", "Martelo rompedor 10 kg": "/img/martelo-rompedor-10-kg.webp", "Martelo demolidor 30 kg": "/img/martelo-demolidor-30-kg.webp", "Furadeira de impacto": "/img/furadeira-de-impacto.webp", "Serra mármore": "/img/serra-marmore.webp", "Compactador de solo (sapo)": "/img/compactador-de-solo-sapo.webp", "Placa vibratória": "/img/placa-vibratoria.webp", "Lavadora de alta pressão": "/img/lavadora-de-alta-pressao.webp", "Escada extensível": "/img/escada-extensivel.webp", "Roçadeira": "/img/rocadeira.webp", "Cortador de grama": "/img/cortador-de-grama.webp", "Motosserra": "/img/motosserra.webp", "Soprador de folhas": "/img/soprador-de-folhas.webp"};
+const IMG={"Andaime tubular": "/img/andaime-tubular.webp", "Piso metálico para andaime": "/img/piso-metalico-para-andaime.webp", "Rodízio para andaime": "/img/rodizio-para-andaime.webp", "Escora metálica": "/img/escora-metalica.webp", "Betoneira 400 litros": "/img/betoneira-400-litros.webp", "Betoneira 150 litros": "/img/betoneira-150-litros.webp", "Martelete rompedor 10 kg": "/img/martelo-rompedor-10-kg.webp", "Martelo demolidor 30 kg": "/img/martelo-demolidor-30-kg.webp", "Furadeira de impacto": "/img/furadeira-de-impacto.webp", "Serra mármore": "/img/serra-marmore.webp", "Compactador de solo (sapo)": "/img/compactador-de-solo-sapo.webp", "Placa vibratória": "/img/placa-vibratoria.webp", "Lavadora de alta pressão": "/img/lavadora-de-alta-pressao.webp", "Escada extensível": "/img/escada-extensivel.webp", "Roçadeira": "/img/rocadeira.webp", "Cortador de grama": "/img/cortador-de-grama.webp", "Motosserra": "/img/motosserra.webp", "Soprador de folhas": "/img/soprador-de-folhas.webp"};
+const SLUG={"Andaime tubular": "andaime-tubular", "Piso metálico para andaime": "piso-metalico-para-andaime", "Rodízio para andaime": "rodizio-para-andaime", "Escora metálica": "escora-metalica", "Betoneira 400 litros": "betoneira-400-litros", "Betoneira 150 litros": "betoneira-150-litros", "Martelete rompedor 10 kg": "martelete-rompedor", "Martelo demolidor 30 kg": "martelo-demolidor-30-kg", "Furadeira de impacto": "furadeira-de-impacto", "Serra mármore": "serra-marmore", "Compactador de solo (sapo)": "compactador-de-solo", "Placa vibratória": "placa-vibratoria", "Lavadora de alta pressão": "lavadora-alta-pressao", "Escada extensível": "escada-extensivel", "Roçadeira": "rocadeira", "Cortador de grama": "cortador-de-grama", "Motosserra": "motosserra", "Soprador de folhas": "soprador-de-folhas"};
 const waLink=m=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(m)}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cat='todos',lista=[];
@@ -362,10 +363,10 @@ function drawCats(){
 }
 function draw(){
   const t=norm(q.value.trim());
-  const r=P.filter(p=>(cat==='todos'||p.c===cat)&&(!t||norm(p.n+' '+p.d+' '+p.s).includes(t)));
+  const r=P.filter(p=>(cat==='todos'||p.c===cat)&&(!t||norm(p.n+' '+p.d).includes(t)));
   count.textContent=r.length===1?'1 equipamento':`${r.length} equipamentos`;
   grid.innerHTML=r.length?r.map(p=>{const on=lista.includes(p.n);const cn=CATS.find(c=>c.id===p.c).nome;
-    return `<article class="card"><div class="ph"><img src="${IMG[p.n]||''}" alt="${esc(p.n)}" loading="lazy" width="512" height="384"><span class="tag">${cn}</span></div><div class="bd"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><span class="sp">${esc(p.s)}</span><div class="row"><a href="${waLink(`Olá! Quero um orçamento de locação: ${p.n}.`)}" target="_blank" rel="noopener" data-evento="orcar" data-pagina="/" data-equipamento="${esc(p.n)}" data-categoria="${cn}">Orçar</a><button data-n="${esc(p.n)}" aria-pressed="${on}">${on?'Na lista ✓':'+ Lista'}</button></div></div></article>`}).join('')
+    return `<article class="card"><div class="ph"><img src="${IMG[p.n]||''}" alt="${esc(p.n)}" loading="lazy" width="512" height="384"><span class="tag">${cn}</span></div><div class="bd"><h3><a href="/equipamentos/${SLUG[p.n]}" style="text-decoration:none">${esc(p.n)}</a></h3><p>${esc(p.d)}</p><div class="row"><a href="${waLink(`Olá! Quero um orçamento de locação: ${p.n}.`)}" target="_blank" rel="noopener" data-evento="orcar" data-pagina="/" data-equipamento="${esc(p.n)}" data-categoria="${cn}">Orçar</a><button data-n="${esc(p.n)}" aria-pressed="${on}">${on?'Na lista ✓':'+ Lista'}</button></div></div></article>`}).join('')
     :`<div class="empty">Nenhum equipamento encontrado. <a href="${waLink('Olá! Procuro um equipamento que não achei no site: '+q.value)}" target="_blank" rel="noopener">Pergunte no WhatsApp</a>, podemos ter.</div>`;
 }
 function drawFab(){

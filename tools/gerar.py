@@ -23,6 +23,12 @@ ENDERECO = f'{E["rua"]}, {E["bairro"]}, {E["cidade"]}/{E["uf"]}, {E["cep"]}'
 MAPA_Q = quote(f'{E["rua"]} - {E["bairro"]}, {E["cidade"]} - {E["uf"]}, {E["cep"]}')
 
 
+def img_src(i):
+    if i.get("foto"): return "/" + i["foto"].lstrip("/")
+    if i.get("img"): return "/img/" + i["img"]
+    return ""
+
+
 def titulo(t):
     pequenas = {"de", "da", "do", "e", "a", "o", "em"}
     return " ".join(w if (w in pequenas or w[:1] == "(" or w[:1].isdigit()) else w[:1].upper() + w[1:] for w in t.split())
@@ -105,8 +111,7 @@ def card_item(i, caminho, publicado):
     c = CAT[i["cat"]]
     href = f'/equipamentos/{i["slug"]}'
     nome = f'<a href="{href}">{esc(i["nome"])}</a>' if publicado else esc(i["nome"])
-    foto = (f'<img src="/img/equipamentos/{i["slug"]}.webp" alt="{esc(i["nome"])} para aluguel - HALUGA" loading="lazy">'
-            if publicado else f'<img class="ic" src="/assets/ic-{c["icone"]}.svg" alt="" width="96" height="96">')
+    foto = f'<img src="{img_src(i)}" alt="{esc(i["nome"])} para aluguel - HALUGA" loading="lazy" width="512" height="384">' if img_src(i) else f'<img class="ic" src="/assets/ic-{c["icone"]}.svg" alt="" width="96" height="96">'
     ver = f'<a href="{href}">Ver detalhes</a>' if publicado else ''
     return f'''<article class="card"><div class="ph">{foto}<span class="tag">{c["nome"]}</span></div><div class="bd">
 <h3>{nome}</h3><p>{esc(i["para_que"].split(". ")[0].rstrip(".") + ".")}</p>
@@ -215,13 +220,27 @@ def gerar_item(i, rascunho):
     c = CAT[i["cat"]]
     caminho = f'/equipamentos/{i["slug"]}'
     nome_min = i["nome"].lower()
-    foto = (f'<img src="/img/equipamentos/{i["slug"]}.webp" alt="{esc(i["nome"])} para aluguel - HALUGA" width="800" height="600">'
-            if i["foto"] else f'<div style="text-align:center;padding:20px">{FALTA}<p class="note">Foto real do equipamento</p></div>')
+    if img_src(i):
+        foto = f'<img src="{img_src(i)}" alt="{esc(i["nome"])} para aluguel - HALUGA" width="800" height="600">'
+    else:
+        foto = f'<div style="text-align:center;padding:20px">{FALTA}<p class="note">Foto real do equipamento</p></div>'
+    aviso_foto = '' if i["foto"] else '<p class="note">Imagem ilustrativa. O modelo disponível é confirmado no atendimento.</p>'
     specs = i["specs"] or [("Marca / modelo", None), ("Potência", None), ("Capacidade", None), ("Peso", None)]
     specs_h = "".join(f'<tr><th>{esc(k)}</th><td class="v">{esc(v) if v else FALTA}</td></tr>' for k, v in specs)
     pr = i["precos"] or {}
     precos_h = "".join(f'<tr><th>{t}</th><td class="v">{esc(pr[k]) if pr.get(k) else FALTA}</td></tr>'
                        for k, t in (("diaria", "Diária"), ("semana", "Semana"), ("quinzena", "Quinzena"), ("mes", "Mês")))
+    if rascunho or i["specs"] or i["precos"]:
+        bloco_dados = f'''<h2>Especificações</h2>
+<table class="dados">{specs_h}</table>
+<h2 style="margin-top:34px">Preços de locação</h2>
+<table class="dados">{precos_h}</table>
+<p class="note">Frete de entrega e retirada informado no orçamento.</p>'''
+    else:
+        bloco_dados = f'''<h2>Modelo, especificações e valores</h2>
+<p>Alugamos por <b>diária, semana, quinzena ou mês</b>. Fale com a gente no WhatsApp para saber o modelo disponível, as especificações e o valor de cada período, com o frete de entrega e retirada na obra.</p>
+<a class="btn y" href="{wa(f'Olá! Vim pelo site e quero saber o modelo e os valores de aluguel de {i["nome"].lower()}.')}" target="_blank" rel="noopener"{ev("orcar", caminho, i["nome"], c["nome"])}>{WA_SVG}Consultar valores no WhatsApp</a>
+<p class="note" style="margin-top:14px">Atendimento {esc(E["horario"].lower())}.</p>'''
     irmaos = [x for x in ATIVOS if x["cat"] == i["cat"] and x is not i][:3]
     veja = "".join(f'<li><a href="/equipamentos/{x["slug"]}">{esc(x["nome"])}</a></li>' for x in irmaos)
     msg = f"Olá! Vim pelo site e quero orçar o aluguel de {nome_min}."
@@ -233,14 +252,8 @@ def gerar_item(i, rascunho):
 </div></section>
 <div class="zebra" aria-hidden="true"></div>
 <section class="band"><div class="wrap cols">
-<div class="foto">{foto}</div>
-<div>
-<h2>Especificações</h2>
-<table class="dados">{specs_h}</table>
-<h2 style="margin-top:34px">Preços de locação</h2>
-<table class="dados">{precos_h}</table>
-<p class="note">Frete de entrega e retirada informado no orçamento.</p>
-</div></div></section>
+<div><div class="foto">{foto}</div>{aviso_foto}</div>
+<div>{bloco_dados}</div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>Como funciona</h2>{passos()}
 <h3 style="margin-top:34px">Veja também</h3>
@@ -250,7 +263,7 @@ def gerar_item(i, rascunho):
     prod = {"@context": "https://schema.org", "@type": "Product", "name": f'Aluguel de {i["nome"]}',
             "description": i["para_que"], "category": c["nome"], "brand": {"@type": "Brand", "name": "HALUGA"},
             "url": E["site"] + caminho}
-    if i["foto"]: prod["image"] = f'{E["site"]}/img/equipamentos/{i["slug"]}.webp'
+    if img_src(i): prod["image"] = E["site"] + img_src(i)
     if pronto(i):
         prod["offers"] = {"@type": "Offer", "priceCurrency": "BRL", "seller": {"@id": E["site"] + "/#loja"},
                           "price": i["precos"]["diaria"].replace("R$", "").strip().replace(".", "").replace(",", "."),
@@ -270,7 +283,7 @@ def gravar(base, rel, conteudo):
 
 def main():
     previa = "--previa" in sys.argv
-    publicados = {i["slug"] for i in ATIVOS if pronto(i)}
+    publicados = {i["slug"] for i in ATIVOS if i["publicar"]}
     gravar(PUB, "equipamentos/index.html", gerar_indice(publicados))
     for c in CATEGORIAS:
         gravar(PUB, f'equipamentos/{c["slug"]}.html', gerar_categoria(c, publicados))

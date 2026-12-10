@@ -1,7 +1,7 @@
 # Dados das páginas de categoria e de equipamento da HALUGA.
-# Regra: nada de especificação, preço ou foto inventados. Enquanto um item não tiver
-# tem_na_loja=True, foto real, especificações e preços confirmados pelo Thomás,
-# a página dele NÃO é gerada em public/ (só a prévia local, com [PREENCHER]).
+# Regra: nada de especificação, preço ou foto inventados. Sem dados confirmados, a página
+# do equipamento mostra a foto ilustrativa (com aviso) e "valores e especificações no WhatsApp".
+# Tabela de especificações, preços e Offer no Google só entram com dados confirmados pelo Thomás.
 
 EMPRESA = {
     "nome": "HALUGA Locação de Equipamentos",
@@ -55,36 +55,51 @@ CATEGORIAS = [
     },
 ]
 
-# Lista provisória, a confirmar com o Thomás.
+# Os 18 equipamentos da home (decisão do Thomás, 09/12/2026: usar a lista do site e ir atualizando).
+# "img" = foto ILUSTRATIVA atual (gerada no Magnific), em public/img/. Troque por "foto" real quando houver.
 ITENS = [
-    {"slug": "andaime-tubular", "cat": "andaimes", "nome": "Andaime tubular",
+    {"slug": "andaime-tubular", "cat": "andaimes", "nome": "Andaime tubular", "img": "andaime-tubular.webp",
      "para_que": "Monta plataformas de trabalho para reboco, pintura, instalação de fachada e outros serviços em altura. Os painéis encaixam um sobre o outro, e a altura acompanha a obra."},
-    {"slug": "escora-metalica", "cat": "andaimes", "nome": "Escora metálica",
+    {"slug": "piso-metalico-para-andaime", "cat": "andaimes", "nome": "Piso metálico para andaime", "img": "piso-metalico-para-andaime.webp",
+     "para_que": "Forma o piso de trabalho do andaime. Encaixa nas travessas e dá apoio firme para quem trabalha e para o material."},
+    {"slug": "rodizio-para-andaime", "cat": "andaimes", "nome": "Rodízio para andaime", "img": "rodizio-para-andaime.webp",
+     "para_que": "Rodas com trava que transformam o andaime em torre móvel. Facilitam mudar o andaime de lugar em piso nivelado, como em pintura interna e forro."},
+    {"slug": "escora-metalica", "cat": "andaimes", "nome": "Escora metálica", "img": "escora-metalica.webp",
      "para_que": "Sustenta lajes, vigas e formas durante a concretagem e a cura. A altura é regulada na rosca, para ajustar a escora ao pé-direito da obra."},
-    {"slug": "betoneira-400-litros", "cat": "betoneiras", "nome": "Betoneira 400 litros",
+    {"slug": "betoneira-400-litros", "cat": "betoneiras", "nome": "Betoneira 400 litros", "img": "betoneira-400-litros.webp",
      "para_que": "Mistura concreto e argamassa no canteiro, com volume para laje, contrapiso e fundação. Indicada para obras que gastam massa o dia inteiro."},
-    {"slug": "martelete-rompedor", "cat": "ferramentas", "nome": "Martelete rompedor",
+    {"slug": "betoneira-150-litros", "cat": "betoneiras", "nome": "Betoneira 150 litros", "img": "betoneira-150-litros.webp",
+     "para_que": "Betoneira compacta para reformas e obras pequenas. Ocupa pouco espaço e mistura concreto e argamassa em volumes menores."},
+    {"slug": "martelete-rompedor", "cat": "ferramentas", "nome": "Martelete rompedor 10 kg", "img": "martelo-rompedor-10-kg.webp",
      "para_que": "Quebra piso, revestimento, alvenaria e pequenas peças de concreto. Usado em reformas, aberturas de passagem e demolições localizadas."},
-    {"slug": "martelete-perfurador", "cat": "ferramentas", "nome": "Martelete perfurador",
-     "para_que": "Fura concreto e alvenaria para fixações, chumbadores e passagem de tubulação e fiação. Serve em instalação elétrica, hidráulica e montagem de estruturas."},
-    {"slug": "serra-marmore", "cat": "ferramentas", "nome": "Serra mármore",
+    {"slug": "martelo-demolidor-30-kg", "cat": "ferramentas", "nome": "Martelo demolidor 30 kg", "img": "martelo-demolidor-30-kg.webp",
+     "para_que": "Faz demolição pesada de concreto, asfalto e alvenaria grossa. Usado na quebra de piso de garagem, calçada e estruturas de concreto."},
+    {"slug": "furadeira-de-impacto", "cat": "ferramentas", "nome": "Furadeira de impacto", "img": "furadeira-de-impacto.webp",
+     "para_que": "Fura concreto, alvenaria, madeira e metal. Serve para instalar suportes, prateleiras, buchas e pequenas fixações."},
+    {"slug": "serra-marmore", "cat": "ferramentas", "nome": "Serra mármore", "img": "serra-marmore.webp",
      "para_que": "Corta porcelanato, cerâmica, pedra e concreto com disco diamantado. Usada no assentamento de piso e revestimento e em recortes de alvenaria."},
-    {"slug": "compactador-de-solo", "cat": "ferramentas", "nome": "Compactador de solo (sapo)",
+    {"slug": "compactador-de-solo", "cat": "ferramentas", "nome": "Compactador de solo (sapo)", "img": "compactador-de-solo-sapo.webp",
      "para_que": "Compacta aterro, vala e base de piso com impactos verticais. O formato estreito trabalha bem em valas e cantos apertados."},
-    {"slug": "placa-vibratoria", "cat": "ferramentas", "nome": "Placa vibratória",
+    {"slug": "placa-vibratoria", "cat": "ferramentas", "nome": "Placa vibratória", "img": "placa-vibratoria.webp",
      "para_que": "Compacta areia, brita e bases granulares em áreas abertas. Usada no preparo de calçada e pátio e no assentamento de piso intertravado."},
-    {"slug": "rocadeira", "cat": "jardinagem", "nome": "Roçadeira",
-     "para_que": "Corta mato, capim e grama alta em terreno, lote e beira de muro. Alcança os lugares em que o cortador de grama não entra."},
-    {"slug": "cortador-de-grama", "cat": "jardinagem", "nome": "Cortador de grama",
-     "para_que": "Corta gramado de casa, condomínio e área comercial com altura por igual. Indicado para áreas planas e manutenção periódica."},
-    # Substituto, usado só se algum item acima não existir no estoque.
-    {"slug": "lavadora-alta-pressao", "cat": "ferramentas", "nome": "Lavadora de alta pressão", "substituto": True,
+    {"slug": "lavadora-alta-pressao", "cat": "ferramentas", "nome": "Lavadora de alta pressão", "img": "lavadora-de-alta-pressao.webp",
      "para_que": "Limpa piso, fachada, calçada e equipamento com jato de água sob pressão. Muito usada na limpeza final de obra e reforma."},
+    {"slug": "escada-extensivel", "cat": "ferramentas", "nome": "Escada extensível", "img": "escada-extensivel.webp",
+     "para_que": "Alcança telhado, calha, forro e fachada em serviços de manutenção. Estende para ganhar altura e recolhe para o transporte."},
+    {"slug": "rocadeira", "cat": "jardinagem", "nome": "Roçadeira", "img": "rocadeira.webp",
+     "para_que": "Corta mato, capim e grama alta em terreno, lote e beira de muro. Alcança os lugares em que o cortador de grama não entra."},
+    {"slug": "cortador-de-grama", "cat": "jardinagem", "nome": "Cortador de grama", "img": "cortador-de-grama.webp",
+     "para_que": "Corta gramado de casa, condomínio e área comercial com altura por igual. Indicado para áreas planas e manutenção periódica."},
+    {"slug": "motosserra", "cat": "jardinagem", "nome": "Motosserra", "img": "motosserra.webp",
+     "para_que": "Corta galhos, troncos e madeira grossa em poda e limpeza de terreno. Para quem já tem prática e usa os equipamentos de proteção."},
+    {"slug": "soprador-de-folhas", "cat": "jardinagem", "nome": "Soprador de folhas", "img": "soprador-de-folhas.webp",
+     "para_que": "Junta folhas, grama cortada e sujeira solta em quintal, calçada, pátio e estacionamento. Acelera a limpeza depois da roçada ou do corte de grama."},
 ]
 
 # Campos que só o Thomás pode preencher. None = falta confirmar.
 for _i in ITENS:
     _i.setdefault("substituto", False)
+    _i.setdefault("publicar", True)     # página no ar mesmo sem specs/preços (mostra "consulte no WhatsApp")
     _i.setdefault("tem_na_loja", None)   # True / False
     _i.setdefault("foto", None)          # caminho em public/img/equipamentos/<slug>.webp (foto REAL)
     _i.setdefault("specs", None)         # lista de (rótulo, valor): marca/modelo, potência, capacidade, peso...
