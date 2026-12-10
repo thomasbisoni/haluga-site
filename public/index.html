@@ -273,7 +273,7 @@ footer nav{display:flex;margin:0}
 </svg></a>
     <nav aria-label="Rodapé"><a href="#equipamentos">Equipamentos</a><a href="#como-alugar">Como alugar</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
     <p>Rua Piracicaba, 50 · Jardim Novo Campos Elíseos · Campinas/SP · CEP 13050-700<br>WhatsApp <a href="https://wa.me/5519996453992">(19) 99645-3992</a> · <a href="mailto:contato@haluga.com.br">contato@haluga.com.br</a></p>
-    <p id="legal"></p>
+    <p id="legal">© 2026 Haluga Máquinas e Equipamentos Ltda · CNPJ 55.710.260/0001-42 · haluga.com.br</p>
   </div>
 </footer>
 
@@ -299,7 +299,8 @@ const CFG = {
   horario: "Seg. a sex., 8h às 18h · Sáb., 9h às 12h",
   area: "Entrega e retirada em Campinas e região",
   email: "contato@haluga.com.br",
-  cnpj: ""
+  razao: "Haluga Máquinas e Equipamentos Ltda",
+  cnpj: "55.710.260/0001-42"
 };
 /* Ícones no traço oficial dos destaques da marca */
 const IC = {
@@ -385,8 +386,8 @@ const ig=document.getElementById('ig');ig.href='https://instagram.com/'+CFG.inst
 document.getElementById('info').innerHTML=[
   ['chat','WhatsApp',CFG.whatsappTxt,'https://wa.me/'+CFG.whatsapp],['mail','E-mail',CFG.email,'mailto:'+CFG.email],['pin','Endereço',CFG.endereco+' · '+CFG.cidade+' · CEP '+CFG.cep],['clock','Horário',CFG.horario],['truck','Entrega',CFG.area]
 ].map(([i,t,v,l])=>`<div><span class="ic">${svg(i,'#0b0b0b')}</span><span><b>${t}</b>${l?`<a href="${l}">${esc(v)}</a>`:`<span>${esc(v)}</span>`}</span></div>`).join('');
-document.getElementById('legal').textContent=`© ${new Date().getFullYear()} HALUGA Locação de Equipamentos${CFG.cnpj?' · CNPJ '+CFG.cnpj:''} · haluga.com.br`;
-document.getElementById('ld').textContent=JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","name":"HALUGA Locação de Equipamentos","url":"https://haluga.com.br/","telephone":"+"+CFG.whatsapp,"email":CFG.email,"address":{"@type":"PostalAddress","streetAddress":"Rua Piracicaba, 50 - Jardim Novo Campos Elíseos","addressLocality":"Campinas","addressRegion":"SP","postalCode":CFG.cep,"addressCountry":"BR"},"areaServed":"Campinas e região","openingHours":["Mo-Fr 08:00-18:00","Sa 09:00-12:00"],"sameAs":["https://instagram.com/"+CFG.instagram]});
+document.getElementById('legal').textContent=`© ${new Date().getFullYear()} ${CFG.razao} · CNPJ ${CFG.cnpj} · haluga.com.br`;
+document.getElementById('ld').textContent=JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","name":"HALUGA Locação de Equipamentos","legalName":CFG.razao,"taxID":CFG.cnpj,"url":"https://haluga.com.br/","telephone":"+"+CFG.whatsapp,"email":CFG.email,"address":{"@type":"PostalAddress","streetAddress":"Rua Piracicaba, 50 - Jardim Novo Campos Elíseos","addressLocality":"Campinas","addressRegion":"SP","postalCode":CFG.cep,"addressCountry":"BR"},"areaServed":"Campinas e região","openingHours":["Mo-Fr 08:00-18:00","Sa 09:00-12:00"],"sameAs":["https://instagram.com/"+CFG.instagram]});
 
 document.getElementById('usos').innerHTML=CATS.filter(c=>c.id!=='todos').map(c=>`<a href="#equipamentos" data-c="${c.id}">${svg(c.ic,'#0b0b0b')}${c.nome}</a>`).join('');
 document.getElementById('usos').addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(!a)return;cat=a.dataset.c;drawCats();draw()});
