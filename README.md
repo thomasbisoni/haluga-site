@@ -9,3 +9,11 @@ Site da HALUGA Locação de Equipamentos. A Cloudflare Pages publica a pasta `pu
 ## Publicação
 
 Worker `haluga-site` na conta Cloudflare "Default account", ligado a este repositório (Workers Builds). A cada push na `main` a Cloudflare roda `npx wrangler deploy`, que publica a pasta `public/` conforme o `wrangler.jsonc`. Não há comando de build.
+
+## Blog (publicado pela Central Editorial)
+
+- Cada artigo é uma pasta `conteudo/blog/<slug>/` com `artigo.json` e a imagem de capa. O formato completo está no topo de `tools/blog.py`.
+- Para publicar: `python3 tools/blog.py` (precisa de Pillow), depois commit de `conteudo/blog/`, `public/blog/` e `public/robots.txt`, e push na `main`.
+- `public/blog/` é gerada: não editar à mão. O visual fica em `public/blog/blog.css` e no próprio `tools/blog.py`.
+- Categorias do blog: locacao-de-equipamentos, construcao-e-reforma, andaimes-e-trabalho-em-altura, jardinagem, limpeza, seguranca-na-obra.
+- Equipamentos citados no artigo usam os slugs de `tools/dados.py` (viram cards com link para a página do equipamento).

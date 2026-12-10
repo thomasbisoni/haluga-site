@@ -14,6 +14,9 @@ PUB = os.path.join(RAIZ, "public")
 PREVIA = os.path.join(RAIZ, "previa")
 HOJE = "2026-12-09"
 esc = html.escape
+CUR = ' aria-current="page"'
+LAZY = ' loading="lazy"'
+PRIO = ' fetchpriority="high"'
 CAT = {c["slug"]: c for c in CATEGORIAS}
 ATIVOS = [i for i in ITENS if not i["substituto"]]
 
@@ -80,12 +83,13 @@ def ld_local():
             "sameAs": ["https://instagram.com/" + E["instagram"]]}
 
 
-def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"):
+def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow", og_type="website", og_image=None, head_extra=""):
     url = E["site"] + caminho
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
     nav = [("/equipamentos/", "Equipamentos")] + [(f'/equipamentos/{c["slug"]}', c["nome"]) for c in CATEGORIAS]
-    navh = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == atual else ""}>{t}</a>' for h, t in nav)
-    sub = navh + f'<a href="/unidades/"{" aria-current=\"page\"" if atual in ("/unidades/",) + tuple(u["url"] for u in UNIDADES) else ""}>Unidades</a>'
+    navh = "".join(f'<a href="{h}"{CUR if h == atual else ""}>{t}</a>' for h, t in nav)
+    navh += f'<a href="/blog/"{CUR if atual.startswith("/blog") else ""}>Blog</a>'
+    sub = navh + f'<a href="/unidades/"{CUR if atual in ("/unidades/",) + tuple(u["url"] for u in UNIDADES) else ""}>Unidades</a>'
     navh += menu_unidades()
     cats_foot = "".join(f'<li><a href="/equipamentos/{c["slug"]}">{c["nome"]}</a></li>' for c in CATEGORIAS)
     return f'''<!DOCTYPE html>
@@ -99,9 +103,9 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(meta)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{E["site"]}/og-image.png">
+<meta property="og:image" content="{og_image or E["site"] + "/og-image.png"}">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#FFC800">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -109,7 +113,8 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/paginas.css">
-{lds}</head>
+<link rel="alternate" type="application/rss+xml" title="Blog HALUGA" href="{E["site"]}/blog/feed.xml">
+{head_extra}{lds}</head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="HALUGA Locação de Equipamentos — página inicial"><img src="/assets/haluga-logo.svg" width="160" height="50" alt="HALUGA Locação de Equipamentos"></a>
@@ -124,7 +129,7 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
   <div><a href="/"><img src="/assets/haluga-logo.svg" width="148" height="46" alt="HALUGA Locação de Equipamentos"></a></div>
   <div><b>Unidades</b><p><a href="/campinas/">Campinas – Jardim Novo Campos Elíseos</a><br>{esc(E["rua"])} · CEP {E["cep"]}</p><p><a href="/unidades/">Ver todas as unidades</a></p></div>
   <div><b>Atendimento</b><p>{esc(E["horario"])}</p><p>WhatsApp <a href="{wa("Olá! Vim pelo site da HALUGA.")}"{ev("clique_whatsapp", caminho)}>{E["whatsapp_txt"]}</a><br><a href="tel:+{E["whatsapp"]}"{ev("clique_telefone", caminho)}>Ligar</a> · <a href="mailto:{E["email"]}">{E["email"]}</a></p></div>
-  <div><b>Equipamentos</b><ul>{cats_foot}<li><a href="/equipamentos/">Ver todos</a></li></ul></div>
+  <div><b>Equipamentos</b><ul>{cats_foot}<li><a href="/equipamentos/">Ver todos</a></li><li><a href="/blog/">Blog: dicas de obra</a></li></ul></div>
   <p class="legal">© 2026 {E["razao"]} · CNPJ {E["cnpj"]} · haluga.com.br · <a href="https://instagram.com/{E["instagram"]}" target="_blank" rel="noopener">@{E["instagram"]}</a></p>
 </div></footer>
 <a class="fab" href="{wa("Olá! Vim pelo site da HALUGA e gostaria de um orçamento.")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"{ev("clique_whatsapp", caminho)}>{WA_SVG}<span>WhatsApp</span></a>

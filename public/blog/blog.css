@@ -1,0 +1,67 @@
+/* Blog HALUGA — complementa /assets/paginas.css */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+@media(max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}}
+.chips a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:22px;border:1px solid var(--line);background:#fff;min-height:44px;display:inline-flex;align-items:center}
+.chips a:hover{border-color:var(--k)}
+.chips a[aria-current]{background:var(--k);color:#fff;border-color:var(--k)}
+.post{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.post .ph{display:block;aspect-ratio:16/9;background:var(--soft);overflow:hidden}
+.post .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.post:hover .ph img{transform:scale(1.03)}
+.post .bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h2,.post h3{font-size:24px;font-weight:800;line-height:1.1}
+.post h2 a,.post h3 a{text-decoration:none}
+.post h2 a:hover,.post h3 a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px}
+.post p{margin:0;color:var(--mut)}
+.post .meta,.artigo .meta{font-size:14px;color:var(--mut)}
+.cat{align-self:flex-start;display:inline-block;background:var(--y);color:var(--k);font-weight:700;font-size:13px;text-decoration:none;padding:3px 10px;border-radius:4px}
+.destaque .post{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.destaque .post .ph{aspect-ratio:auto;min-height:320px}
+.destaque .post .bd{padding:clamp(20px,3vw,36px);justify-content:center}
+.destaque .post h2{font-size:clamp(28px,3.4vw,40px)}
+@media(max-width:760px){.destaque .post{grid-template-columns:1fr}.destaque .post .ph{aspect-ratio:16/9;min-height:0}}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:18px}
+.vazio{padding:40px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--mut)}
+.pag{display:flex;gap:6px;justify-content:center;margin-top:30px}
+.pag a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}
+.pag a[aria-current]{background:var(--k);color:#fff}
+
+/* artigo */
+.estreito{max-width:860px}
+.artigo .hero .cat{margin-bottom:14px}
+.artigo h1{font-size:clamp(34px,5vw,58px)}
+.artigo .lead{font-size:clamp(18px,1.8vw,21px);color:#e6e6df;margin:16px 0 10px}
+.artigo .hero .meta{color:#c9c9c2}
+.capa{margin:28px 0 0}
+.capa img{width:100%;height:auto;border-radius:12px;display:block;background:var(--soft)}
+.capa figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.sumario{background:var(--soft);border-left:6px solid var(--y);border-radius:8px;padding:16px 20px;margin:28px 0}
+.sumario b{font-family:Archivo,sans-serif;font-size:18px}
+.sumario ol{margin:8px 0 0;padding-left:20px}
+.sumario a{text-decoration:none}.sumario a:hover{text-decoration:underline}
+.texto{font-size:18px;line-height:1.7;margin-top:28px}
+.texto h2{font-size:clamp(26px,3vw,34px);margin:40px 0 12px;scroll-margin-top:90px}
+.texto h3{font-size:22px;margin:28px 0 8px}
+.texto p,.texto ul,.texto ol{margin:0 0 18px}
+.texto li{margin-bottom:6px}
+.texto a{text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+.texto blockquote{margin:24px 0;padding:14px 20px;border-left:6px solid var(--y);background:var(--soft);border-radius:0 8px 8px 0}
+.texto blockquote p{margin:0}
+.texto table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;display:block;overflow-x:auto}
+.texto th,.texto td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+.texto th{background:var(--soft)}
+.texto img{max-width:100%;height:auto;border-radius:10px}
+.orcar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;border-radius:12px;padding:22px 24px;margin:36px 0}
+.orcar b{font-family:Archivo,sans-serif;font-stretch:72%;font-size:26px;color:var(--y)}
+.orcar p{margin:4px 0 0;color:#e6e6df;max-width:34em}
+.eqs h2,.faq h2{font-size:clamp(26px,3vw,34px);margin:40px 0 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:700;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--mut)}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:36px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.share a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:22px;text-decoration:none;font-weight:600}
+.share a:hover{border-color:var(--k)}
+.corpo-art{padding-bottom:40px}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Blog HALUGA · Locação de Equipamentos</title>
+  <link>https://haluga.com.br/blog/</link>
+  <atom:link href="https://haluga.com.br/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Dicas de obra, reforma, jardinagem e locação de equipamentos da HALUGA, em Campinas e região.</description>
+  <language>pt-BR</language>
+  <lastBuildDate>Thu, 10 Dec 2026 14:20:52 -0300</lastBuildDate>
+  <item>
+    <title>Alugar ou comprar betoneira: o que compensa na sua obra?</title>
+    <link>https://haluga.com.br/blog/alugar-ou-comprar-betoneira/</link>
+    <guid isPermaLink="true">https://haluga.com.br/blog/alugar-ou-comprar-betoneira/</guid>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 -0300</pubDate>
+    <category>Locação de equipamentos</category>
+    <dc:creator>Equipe HALUGA</dc:creator>
+    <description>Veja quando vale alugar e quando vale comprar uma betoneira, como escolher o tamanho e o que conferir antes de começar a concretagem.</description>
+    <enclosure url="https://haluga.com.br/blog/alugar-ou-comprar-betoneira/capa.jpg" type="image/jpeg" length="0"/>
+  </item>
+</channel>
+</rss>
