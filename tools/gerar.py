@@ -88,7 +88,6 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
     nav = [("/equipamentos/", "Equipamentos")] + [(f'/equipamentos/{c["slug"]}', c["nome"]) for c in CATEGORIAS]
     navh = "".join(f'<a href="{h}"{CUR if h == atual else ""}>{t}</a>' for h, t in nav)
-    navh += f'<a href="/blog/"{CUR if atual.startswith("/blog") else ""}>Blog</a>'
     sub = navh + f'<a href="/unidades/"{CUR if atual in ("/unidades/",) + tuple(u["url"] for u in UNIDADES) else ""}>Unidades</a>'
     navh += menu_unidades()
     cats_foot = "".join(f'<li><a href="/equipamentos/{c["slug"]}">{c["nome"]}</a></li>' for c in CATEGORIAS)
