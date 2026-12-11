@@ -15,5 +15,5 @@ Worker `haluga-site` na conta Cloudflare "Default account", ligado a este reposi
 - Cada artigo é uma pasta `conteudo/blog/<slug>/` com `artigo.json` e a imagem de capa. O formato completo está no topo de `tools/blog.py`.
 - Para publicar: `python3 tools/blog.py` (precisa de Pillow), depois commit de `conteudo/blog/`, `public/blog/` e `public/robots.txt`, e push na `main`.
 - `public/blog/` é gerada: não editar à mão. O visual fica em `public/blog/blog.css` e no próprio `tools/blog.py`.
-- Categorias do blog: locacao-de-equipamentos, construcao-e-reforma, andaimes-e-trabalho-em-altura, jardinagem, limpeza, seguranca-na-obra.
+- Categorias do blog: locacao-de-equipamentos, construcao-e-reforma, andaimes-e-trabalho-em-altura, jardinagem, limpeza, seguranca-na-obra, materiais-de-construcao (>=3 fontes), economia-na-obra (>=2 fontes), novidades-da-construcao (>=3 fontes).
 - Equipamentos citados no artigo usam os slugs de `tools/dados.py` (viram cards com link para a página do equipamento).

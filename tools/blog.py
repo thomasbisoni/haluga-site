@@ -22,6 +22,9 @@ Formato do artigo.json (campos com * são obrigatórios):
   "equipamentos": ["betoneira-400-litros"],          # opcional: slugs de tools/dados.py, viram cards com link e botão de orçamento
   "faq": [{"pergunta": "...", "resposta": "..."}],   # opcional: vira bloco de perguntas e FAQPage para o Google
   "tags": ["betoneira", "concreto"],                 # opcional
+  "fontes": [{"titulo": "Nome da página/estudo", "url": "https://...", "veiculo": "ABCP", "data": "2026-11-20"}],
+                                                     # obrigatório para materiais (>=3), novidades (>=3) e economia (>=2);
+                                                     # todo número, norma ou dado técnico do texto precisa estar numa fonte daqui
   "rascunho": false                                  # true = não publica
 }
 """
@@ -58,6 +61,12 @@ CATEGORIAS_BLOG = [
      "descricao": "Limpeza de obra, fachada, piso e área externa."},
     {"slug": "seguranca-na-obra", "nome": "Segurança na obra", "icone": "ferramentas",
      "descricao": "EPI, uso seguro de máquinas e cuidados no canteiro."},
+    {"slug": "materiais-de-construcao", "nome": "Materiais de construção", "icone": "betoneiras", "min_fontes": 3,
+     "descricao": "Cimento, argamassa, concreto, blocos e acabamentos: como escolher, combinar e render mais, com base em fontes técnicas."},
+    {"slug": "economia-na-obra", "nome": "Economia na obra", "icone": "equipamentos", "min_fontes": 2,
+     "descricao": "Formas comprovadas de gastar menos na obra e na reforma, sem perder qualidade."},
+    {"slug": "novidades-da-construcao", "nome": "Novidades da construção", "icone": "andaimes", "min_fontes": 3,
+     "descricao": "Lançamentos, técnicas, normas e tendências da construção civil, sempre com a fonte."},
 ]
 CATB = {c["slug"]: c for c in CATEGORIAS_BLOG}
 ITEM = {i["slug"]: i for i in ITENS}
@@ -194,6 +203,11 @@ def ler_artigos():
         if not os.path.isfile(os.path.join(pasta, a["capa"])): erros.append(f'{slug}: capa "{a["capa"]}" não encontrada'); continue
         for s in a.get("equipamentos", []):
             if s not in ITEM: erros.append(f'{slug}: equipamento "{s}" não existe em tools/dados.py (ignorado)')
+        fontes = [f for f in a.get("fontes", []) if isinstance(f, dict) and str(f.get("url", "")).startswith("http") and f.get("titulo")]
+        a["fontes"] = fontes
+        minimo = max([CATB[c].get("min_fontes", 0) for c in [a.get("categoria")] + list(a.get("categorias_extras", [])) if c in CATB] or [0])
+        if len(fontes) < minimo:
+            erros.append(f"{slug}: faltam fontes (tem {len(fontes)}, a categoria exige {minimo})"); continue
         if len(a["descricao"]) > 160: erros.append(f"{slug}: descricao com {len(a['descricao'])} caracteres (ideal até 155)")
         a["slug"], a["pasta"] = slug, pasta
         a["dt"] = ler_data(a["data"])
@@ -235,9 +249,13 @@ def img_capa(a, classe="", lazy=True, sizes="(max-width:760px) 60vw, 800px"):
 
 
 # ---------- páginas ----------
+COM_ARTIGOS = set()
+
+
 def chips(atual=""):
     c = [f'<a href="/blog/"{CUR if atual == "" else ""}>Todos</a>']
-    c += [f'<a href="/blog/categoria/{x["slug"]}/"{CUR if atual == x["slug"] else ""}>{x["nome"]}</a>' for x in CATEGORIAS_BLOG]
+    c += [f'<a href="/blog/categoria/{x["slug"]}/"{CUR if atual == x["slug"] else ""}>{x["nome"]}</a>' for x in CATEGORIAS_BLOG
+          if x["slug"] in COM_ARTIGOS or x["slug"] == atual]
     return '<nav class="chips" aria-label="Categorias do blog">' + "".join(c) + "</nav>"
 
 
@@ -274,7 +292,7 @@ def lista_pagina(arts, caminho, titulo_h1, intro, atual_cat, title, meta, pagina
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Blog HALUGA", "url": E["site"] + "/blog/",
            "publisher": {"@type": "Organization", "name": E["nome"], "logo": {"@type": "ImageObject", "url": E["site"] + "/icon-512.png"}}}]
     return G.pagina(caminho, title, meta, corpo, ld, atual=caminho,
-                    robots="index,follow" if pagina_n == 1 else "noindex,follow",
+                    robots="index,follow" if (pagina_n == 1 and arts) else "noindex,follow",
                     head_extra='<link rel="stylesheet" href="/blog/blog.css">\n')
 
 
@@ -295,6 +313,13 @@ def pagina_artigo(a, todos):
     if faq:
         faq_html = '<section class="faq"><h2>Perguntas frequentes</h2>' + "".join(
             f'<details><summary>{esc(f["pergunta"])}</summary><p>{esc(f["resposta"])}</p></details>' for f in faq) + "</section>"
+    fontes_html = ""
+    if a.get("fontes"):
+        itens = []
+        for f in a["fontes"]:
+            extra = " · ".join(x for x in (f.get("veiculo", ""), data_br(ler_data(f["data"])) if f.get("data") else "") if x)
+            itens.append(f'<li><a href="{esc(f["url"])}" target="_blank" rel="noopener">{esc(f["titulo"])}</a>{(" — " + esc(extra)) if extra else ""}</li>')
+        fontes_html = '<section class="fontes"><h2>Fontes</h2><ol>' + "".join(itens) + "</ol></section>"
     rel = [x for x in todos if x is not a and set(x["cats"]) & set(a["cats"])][:3]
     if len(rel) < 3: rel += [x for x in todos if x is not a and x not in rel][:3 - len(rel)]
     rel_html = ('<section class="band" style="background:var(--soft)"><div class="wrap"><h2>Leia também</h2><div class="posts">' +
@@ -317,7 +342,7 @@ def pagina_artigo(a, todos):
 <div class="texto">{a["corpo"]}</div>
 <aside class="orcar"><div><b>Precisa desse equipamento?</b><p>A HALUGA aluga por diária, semana, quinzena ou mês, com entrega e retirada na obra em {", ".join(E["cidades_entrega"][:-1])} e {E["cidades_entrega"][-1]}.</p></div>
 <a class="btn y" href="{G.wa(msg)}" target="_blank" rel="noopener"{G.ev("clique_whatsapp", a["url"], categoria="blog")}>{G.WA_SVG}Orçar no WhatsApp</a></aside>
-{eq_html}{faq_html}
+{eq_html}{faq_html}{fontes_html}
 <div class="share"><b>Compartilhe:</b>
 <a href="https://wa.me/?text={txt_share}" target="_blank" rel="noopener">WhatsApp</a>
 <a href="https://www.facebook.com/sharer/sharer.php?u={quote_url(url)}" target="_blank" rel="noopener">Facebook</a>
@@ -328,7 +353,8 @@ def pagina_artigo(a, todos):
            "image": [url + "capa.jpg"], "datePublished": a["dt"].isoformat(), "dateModified": a["dt_mod"].isoformat(),
            "author": {"@type": "Organization", "name": a["autor"], "url": E["site"] + "/"},
            "publisher": {"@type": "Organization", "name": E["nome"], "logo": {"@type": "ImageObject", "url": E["site"] + "/icon-512.png"}},
-           "mainEntityOfPage": url, "articleSection": cat["nome"], "keywords": ", ".join(a.get("tags", [])), "inLanguage": "pt-BR"},
+           "mainEntityOfPage": url, "articleSection": cat["nome"], "keywords": ", ".join(a.get("tags", [])), "inLanguage": "pt-BR",
+           "citation": [f["url"] for f in a.get("fontes", [])]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Início", "item": E["site"] + "/"},
               {"@type": "ListItem", "position": 2, "name": "Blog", "item": E["site"] + "/blog/"},
@@ -404,6 +430,7 @@ def main():
             p = os.path.join(SAIDA, n)
             if os.path.isdir(p) and n not in {a["slug"] for a in arts}: shutil.rmtree(p)
     os.makedirs(SAIDA, exist_ok=True)
+    for a in arts: COM_ARTIGOS.update(a["cats"])
     for a in arts: gerar_capas(a)
     for a in arts: gravar(a["url"], pagina_artigo(a, arts))
     for cam, h in paginas_de(arts, "/blog/", titulo_h1="Blog <span>HALUGA</span>",
@@ -434,7 +461,7 @@ def main():
     if "blog/sitemap.xml" not in r:
         open(rob, "w").write(r.rstrip("\n") + f"\nSitemap: {E['site']}/blog/sitemap.xml\n")
     print(f"Blog: {len(arts)} artigo(s) publicados; {len(erros)} aviso(s).")
-    return 1 if any("faltam" in e or "inválido" in e for e in erros) else 0
+    return 1 if any("faltam" in e or "inválido" in e or "desconhecida" in e for e in erros) else 0
 
 
 if __name__ == "__main__":
