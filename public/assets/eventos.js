@@ -1,6 +1,6 @@
-/* Medição de cliques (GA4). Cada botão marcado tem data-evento e, se couber,
-   data-pagina, data-equipamento e data-categoria. Enquanto o GA4 não estiver
-   instalado (window.gtag ausente), os eventos só vão para window.dataLayer. */
+/* Medição de cliques (GA4 G-8E69CESTZ3, pela tag do Google GTM-MQXBBDRB no <head>).
+   Cada botão marcado tem data-evento e, se couber, data-pagina, data-equipamento
+   e data-categoria. Os eventos vão por gtag('event', ...) para a tag do Google. */
 (function () {
   window.dataLayer = window.dataLayer || [];
   document.addEventListener('click', function (e) {

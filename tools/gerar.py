@@ -105,6 +105,13 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google tag (GA4 G-8E69CESTZ3) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQXBBDRB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
