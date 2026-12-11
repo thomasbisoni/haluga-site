@@ -19,6 +19,7 @@ Formato do artigo.json (campos com * são obrigatórios):
   "capa_alt"*: "Descrição da imagem",
   "capa_credito": "Imagem ilustrativa",              # opcional
   "corpo_html" ou "corpo_md"*: "...",                # HTML simples (h2,h3,p,ul,ol,li,strong,em,a,blockquote,table) ou Markdown simples
+                                                     # (Markdown aceita tabela: | Critério | Produto A | Produto B | + linha |---|---|---|)
   "equipamentos": ["betoneira-400-litros"],          # opcional: slugs de tools/dados.py, viram cards com link e botão de orçamento
   "faq": [{"pergunta": "...", "resposta": "..."}],   # opcional: vira bloco de perguntas e FAQPage para o Google
   "tags": ["betoneira", "concreto"],                 # opcional
@@ -61,6 +62,8 @@ CATEGORIAS_BLOG = [
      "descricao": "Limpeza de obra, fachada, piso e área externa."},
     {"slug": "seguranca-na-obra", "nome": "Segurança na obra", "icone": "ferramentas",
      "descricao": "EPI, uso seguro de máquinas e cuidados no canteiro."},
+    {"slug": "comparativos", "nome": "Comparativos e guias de compra", "icone": "ferramentas", "min_fontes": 3,
+     "descricao": "Tipo A ou tipo B? Esta marca ou aquela? Comparações lado a lado para você escolher o produto certo para cada caso."},
     {"slug": "materiais-de-construcao", "nome": "Materiais de construção", "icone": "betoneiras", "min_fontes": 3,
      "descricao": "Cimento, argamassa, concreto, blocos e acabamentos: como escolher, combinar e render mais, com base em fontes técnicas."},
     {"slug": "economia-na-obra", "nome": "Economia na obra", "icone": "equipamentos", "min_fontes": 2,
@@ -138,10 +141,22 @@ def md_para_html(md):
         nonlocal lista
         if lista: out.append(f"</{lista}>"); lista = None
 
-    for linha in md.replace("\r", "").split("\n"):
-        l = linha.strip()
+    linhas = md.replace("\r", "").split("\n")
+    k = 0
+    while k < len(linhas):
+        l = linhas[k].strip()
+        k += 1
         if not l:
             fecha_par(); fecha_lista(); continue
+        if l.startswith("|") and k < len(linhas) and re.match(r"^\|?\s*:?-{2,}", linhas[k].strip()):
+            fecha_par(); fecha_lista()
+            cel = lambda x: [c.strip() for c in x.strip().strip("|").split("|")]
+            cab = cel(l); k += 1; corpo = []
+            while k < len(linhas) and linhas[k].strip().startswith("|"):
+                corpo.append(cel(linhas[k])); k += 1
+            out.append("<table><thead><tr>" + "".join(f"<th>{inline_md(c)}</th>" for c in cab) + "</tr></thead><tbody>" +
+                       "".join("<tr>" + "".join(f"<td>{inline_md(c)}</td>" for c in r) + "</tr>" for r in corpo) + "</tbody></table>")
+            continue
         m = re.match(r"(#{2,4})\s+(.*)", l)
         if m:
             fecha_par(); fecha_lista(); n = len(m.group(1)); out.append(f"<h{n}>{inline_md(m.group(2))}</h{n}>"); continue
