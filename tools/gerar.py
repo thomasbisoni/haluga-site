@@ -37,6 +37,17 @@ def menu_unidades():
     return f'<details class="dd"><summary>Unidades</summary><div class="menu">{itens}<a href="/unidades/"><small>Ver todas as unidades</small></a></div></details>'
 
 
+def gerar_legal(caminho, titulo, title, meta, html_corpo):
+    corpo = f'''<section class="hero"><div class="wrap">
+<div class="crumbs"><a href="/">Início</a> / {titulo}</div>
+<h1>{titulo}</h1>
+<p>{esc(E["razao"])} · CNPJ {E["cnpj"]}</p>
+</div></section>
+<div class="zebra" aria-hidden="true"></div>
+<section class="band"><div class="wrap doc">{html_corpo}</div></section>'''
+    return pagina(caminho, title, meta, corpo, [ld_local()], atual=caminho)
+
+
 def gerar_unidades():
     caminho = "/unidades/"
     cards = "".join(f'''<article class="card"><div class="bd">
@@ -129,7 +140,7 @@ def pagina(caminho, title, meta, corpo, ld=None, atual="", robots="index,follow"
   <div><b>Unidades</b><p><a href="/campinas/">Campinas – Jardim Novo Campos Elíseos</a><br>{esc(E["rua"])} · CEP {E["cep"]}</p><p><a href="/unidades/">Ver todas as unidades</a></p></div>
   <div><b>Atendimento</b><p>{esc(E["horario"])}</p><p>WhatsApp <a href="{wa("Olá! Vim pelo site da HALUGA.")}"{ev("clique_whatsapp", caminho)}>{E["whatsapp_txt"]}</a><br><a href="tel:+{E["whatsapp"]}"{ev("clique_telefone", caminho)}>Ligar</a> · <a href="mailto:{E["email"]}">{E["email"]}</a></p></div>
   <div><b>Equipamentos</b><ul>{cats_foot}<li><a href="/equipamentos/">Ver todos</a></li><li><a href="/blog/">Blog: dicas de obra</a></li></ul></div>
-  <p class="legal">© 2026 {E["razao"]} · CNPJ {E["cnpj"]} · haluga.com.br · <a href="https://instagram.com/{E["instagram"]}" target="_blank" rel="noopener">@{E["instagram"]}</a></p>
+  <p class="legal">© 2026 {E["razao"]} · CNPJ {E["cnpj"]} · haluga.com.br · <a href="https://instagram.com/{E["instagram"]}" target="_blank" rel="noopener">@{E["instagram"]}</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="/exclusao-de-dados">Exclusão de dados</a></p>
 </div></footer>
 <a class="fab" href="{wa("Olá! Vim pelo site da HALUGA e gostaria de um orçamento.")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"{ev("clique_whatsapp", caminho)}>{WA_SVG}<span>WhatsApp</span></a>
 <script src="/assets/eventos.js" defer></script>
@@ -320,6 +331,11 @@ def main():
         gravar(PUB, f'equipamentos/{c["slug"]}.html', gerar_categoria(c, publicados))
     gravar(PUB, "campinas/index.html", gerar_campinas())
     gravar(PUB, "unidades/index.html", gerar_unidades())
+    import legal
+    gravar(PUB, "privacidade.html", gerar_legal("/privacidade", "Política de Privacidade", "Política de Privacidade | HALUGA",
+           "Como a HALUGA coleta, usa, compartilha e protege seus dados pessoais, conforme a LGPD, e como exercer seus direitos.", legal.PRIVACIDADE))
+    gravar(PUB, "exclusao-de-dados.html", gerar_legal("/exclusao-de-dados", "Exclusão de dados", "Exclusão de Dados | HALUGA",
+           "Como pedir a exclusão dos seus dados pessoais na HALUGA, inclusive os do WhatsApp e do Instagram. Resposta em até 15 dias.", legal.EXCLUSAO))
     for i in ATIVOS:
         alvo = os.path.join(PUB, "equipamentos", i["slug"] + ".html")
         if i["slug"] in publicados:
@@ -327,7 +343,7 @@ def main():
         else:
             if os.path.exists(alvo): os.remove(alvo)
             if previa: gravar(PREVIA, f'equipamentos/{i["slug"]}.html', gerar_item(i, True))
-    urls = ["/", "/equipamentos/", "/unidades/", "/campinas/"] + [f'/equipamentos/{c["slug"]}' for c in CATEGORIAS] + [f"/equipamentos/{s}" for s in sorted(publicados)]
+    urls = ["/", "/equipamentos/", "/unidades/", "/campinas/", "/privacidade", "/exclusao-de-dados"] + [f'/equipamentos/{c["slug"]}' for c in CATEGORIAS] + [f"/equipamentos/{s}" for s in sorted(publicados)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{E['site']}{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls)
     open(os.path.join(PUB, "sitemap.xml"), "w").write(sm + "</urlset>\n")
